@@ -122,6 +122,31 @@
 
 ---
 
+### 1.5 Folder Structure & Code Organization (Decided ✓)
+
+**Critical Rule:** Each folder has a specific purpose. **Never create duplicate folder trees.** Follow the template `README.md` inside each folder when adding code.
+
+| Path | Purpose | What Goes Here |
+| --- | --- | --- |
+| **`/uis`** | Frontend projects | User-facing applications (website, backoffice, etc.) |
+| **`./uis/website`** | Public-facing corporate website | HTML, CSS, JS; home route `/`; brand aligned with `memory-bank/projectbrief.md` |
+| **`./uis/backoffice`** | Internal company admin app | Separate layout, entry view `/`, employee dashboards, inventory, reporting |
+| **`/services`** | Backend APIs and services | FastAPI routers, data processing, external API integrations |
+| **`/data`** | Data pipelines and storage | Raw data (`data/raw/`), ETL (`data/pipelines/`), processed (`data/process/`), evaluation sets (`data/eval/`) |
+| **`/agents`** | AI assistants and skills | LangChain agents, prompt templates, MCP servers, agent capabilities |
+| **`/docs`** | Project documentation | Architecture Decision Records (ADRs), API specs, deployment guides |
+| **`/scripts`** | Utility scripts | Development helpers, one-off maintenance, testing utilities |
+
+**Violations to Avoid:**
+- ❌ **Do NOT** create `/frontend/` or `/backends/` or `/apis/` elsewhere
+- ❌ **Do NOT** create multiple website projects in different locations
+- ✅ **DO** use `/uis/website` for public website, `/uis/backoffice` for admin app
+- ✅ **DO** use `/services` for all backend code
+
+**When in Doubt:** Read the `README.md` in that folder and check `AGENTS.md` section 1.5 for decision guidance.
+
+---
+
 ### 2. Centralized FastAPI Backend (Decided ✓)
 
 **Decision:** One main FastAPI application with multiple routers, not early microservices.

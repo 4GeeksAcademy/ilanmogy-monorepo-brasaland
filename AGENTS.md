@@ -81,6 +81,80 @@ Example:
 
 ---
 
+## 1.5 WHERE PRODUCT CODE BELONGS — Folder Structure & Code Organization
+
+### Critical Rule: Follow Template READMEs, Never Create Duplicate Folder Trees
+
+**DO NOT** create a second frontend or API tree elsewhere. Each folder has a specific purpose. Follow the README.md template inside each folder when creating code.
+
+### Product Code Directory Map
+
+| Path | Purpose | What Goes Here | Status |
+| --- | --- | --- | --- |
+| **`/uis`** | Frontend projects | User-facing applications | Template exists |
+| **`./uis/website`** | Public-facing corporate website | HTML, CSS, JS for home route `/`, brand copy aligned with `memory-bank/projectbrief.md` | Active |
+| **`./uis/backoffice`** | Internal company admin app | Separate layout from public site, entry view on `/`, employee dashboards, inventory management, reporting | Planned |
+| **`/services`** | Backend APIs and services | FastAPI routers, data processing, external integrations | Planned |
+| **`/data`** | Data pipelines and storage | Raw data (`data/raw/`), ETL pipelines (`data/pipelines/`), processed data (`data/process/`), evaluation sets (`data/eval/`) | Template exists |
+| **`/agents`** | AI assistants and skills | LangChain agents, prompt templates, MCP servers, agent capabilities | Template exists |
+| **`/docs`** | Project documentation | Architecture Decision Records (ADRs), API specs, deployment guides | Reference folder |
+| **`/scripts`** | Utility scripts | Development helpers, one-off maintenance, testing utilities | Reference folder |
+
+### Key Constraints & Rules
+
+1. **Follow Template READMEs:** Every folder has a `README.md` explaining its structure. Read it before adding files.
+   - Example: Before creating a new backend service, read `/services/README.md`
+   - Example: Before adding a frontend, read `/uis/README.md`
+
+2. **Never Duplicate Trees:** 
+   - ❌ Do NOT create `/frontend/` or `/backends/` or `/apis/` elsewhere
+   - ❌ Do NOT create multiple website projects in different folders
+   - ✅ DO use `/uis/website` and `/uis/backoffice` only
+   - ✅ DO use `/services` for all backend code
+
+3. **Folder Ownership & Location Hierarchy:**
+   ```
+   /uis/website/
+     ├── index.html          (Entry point)
+     ├── styles/             (Tailwind CSS, custom CSS)
+     ├── js/                 (Client-side JavaScript)
+     ├── assets/             (Images, fonts)
+     └── README.md           (Folder guide)
+
+   /uis/backoffice/
+     ├── index.html          (Entry point)
+     ├── pages/              (Admin views, dashboards)
+     ├── components/         (Reusable UI components)
+     └── README.md
+
+   /services/
+     ├── main.py            (FastAPI entry point)
+     ├── routers/           (Endpoint modules: /locations, /sales, /menu, /hr, etc.)
+     ├── models/            (Pydantic schemas)
+     ├── utils/             (Helpers, middleware)
+     ├── config.py          (Environment config)
+     └── README.md
+   ```
+
+4. **Decision Reference:** See `memory-bank/techContext.md` for architectural decisions on:
+   - Why centralized FastAPI (not microservices)
+   - Why bilingual from day one
+   - Why static website first (HTML + Tailwind, no backend)
+   - Frontend/backend separation strategy
+
+### When You Need to Create a New Folder
+
+Before creating ANY new top-level folder (not `/uis/newproject`, but `/completely/new/path`):
+
+1. ✅ Read the relevant template README
+2. ✅ Check if it already exists elsewhere in the monorepo
+3. ✅ Ensure it's documented in one of these places:
+   - `/README.md` (root monorepo guide)
+   - `/memory-bank/techContext.md` (Architecture section)
+4. ❌ **Stop and ask the developer** if unsure where new code should go
+
+---
+
 ## 2. Mandatory Workflow Before Each Commit
 
 ### Every commit MUST follow these 4+ ordered, explicit steps:
